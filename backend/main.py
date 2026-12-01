@@ -64,6 +64,8 @@ def movie_details(
     movie = get_movie_details(id)
 
     providers = get_watch_providers(id)
+    
+    print(providers)
 
     provider_list = []
 
@@ -192,7 +194,7 @@ def showtimes(
         )
 
         showtime["local_time"] = local_time.strftime(
-            "%I:%M %p"
+            "%a %m/%d %I:%M %p"
         )
 
         save_showtime(
