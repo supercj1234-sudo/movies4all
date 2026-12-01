@@ -226,7 +226,9 @@ a:hover {
 
 .movie-card {
 
-    background: white;
+    background: grey;
+
+    width: 100%;
 
     padding: 20px;
 
@@ -254,7 +256,13 @@ a:hover {
 
     .movie-grid {
 
-        grid-template-columns:
-            1fr;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+
+        max-width: 1200px;
+        margin: 0 auto;
+
+        border: 5px solid red;
     }
 }
