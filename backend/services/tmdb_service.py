@@ -28,3 +28,15 @@ def search_movie(title):
         return {
             "results": []
         }
+
+def get_movie_details(movie_id):
+
+    url = (
+        f"https://api.themoviedb.org/3/movie/"
+        f"{movie_id}"
+        f"?api_key={TMDB_API}"
+    )
+
+    response = requests.get(url)
+
+    return response.json()

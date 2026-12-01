@@ -1,0 +1,19 @@
+{% for movie in movies %}
+
+<div class="card">
+
+    <h2>
+        {{ movie.title }}
+    </h2>
+
+    <p>
+        {{ movie.release_date }}
+    </p>
+
+    <a href="/movie-details?id={{ movie.id }}">
+        View Details
+    </a>
+
+</div>
+
+{% endfor %}

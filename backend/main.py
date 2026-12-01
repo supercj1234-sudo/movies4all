@@ -5,7 +5,7 @@ from fastapi.templating import Jinja2Templates
 import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
-from services.tmdb_service import search_movie
+from services.tmdb_service import search_movie, get_movie_details
 from services.search_history import save_search, get_recent_searches
 from services.movies import save_movie
 from services.providers import get_watch_providers
@@ -13,6 +13,7 @@ from services.cinema_service import get_cinemas
 from services.theater import save_theater
 from services.showtime_service import get_showtimes
 from services.database import save_showtime
+
 
 
 app = FastAPI()
@@ -55,6 +56,44 @@ def theater_search(request: Request):
         }
     )
 
+@app.get("/movie-details")
+def movie_details(
+    request: Request,
+    id:int
+):
+    movie = get_movie_details(id)
+
+    providers = get_watch_providers(id)
+
+    provider_list = []
+
+    try:
+
+        us_providers = (
+            providers["results"]["US"]["flatrate"]
+        )
+
+        for provider in us_providers:
+
+            provider_list.append(
+                provider["provider_name"]
+            )
+
+    except KeyError:
+
+        provider_list.append(
+            "No streaming providers found"
+        )
+
+    return template.TemplateResponse(
+        request=request,
+        name="movie_details.html",
+        context={
+            "movie": movie,
+            "providers": provider_list
+        }
+    )
+
 @app.get("/movie-search-page", response_class=HTMLResponse)
 def movie_search_page(request: Request, title: str):
 
@@ -64,14 +103,13 @@ def movie_search_page(request: Request, title: str):
 
         return template.TemplateResponse(
             request=request,
-            name="search_result.html",
+            name="movie_results.html",
             context={
-                "movie": None,
-                "providers": []
-            }
-        )
+            "movies": data["results"][:6]
+        }
+    )
 
-    movie = data["results"][:5]
+    movie = data["results"][0]
     providers = get_watch_providers(movie["id"])
 
     provider_list = []
@@ -199,24 +237,27 @@ def showtimes(
             showtime["startsAt"]
         )
 
-        movie_search = search_movie(
-            showtime["movie"]["title"]
-        )
-        
-        poster_path = None
-        
-        if movie_search["results"]:
-            poster_path = movie_search["results"][0][
-                "poster_path"
-           ]
 
         if square not in grouped:
+
+            movie_search = search_movie(
+                showtime["movie"]["title"]
+            )
+                    
+            poster_path = None
+                    
+            if movie_search["results"]:
+                poster_path = movie_search["results"][0][
+                    "poster_path"
+                ]
+            
             grouped[square] = {
                 "movie_title": showtime["movie"]["title"],
                 "theater_name": showtime["cinema"]["name"],
                 "poster_path": poster_path,
                 "showtimes": []
             }
+        
         grouped[square]["showtimes"].append(
             showtime["local_time"]
         )
