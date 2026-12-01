@@ -87,7 +87,7 @@ def movie_details(
 
     return template.TemplateResponse(
         request=request,
-        name="movie_details.html",
+        name="search_result.html",
         context={
             "movie": movie,
             "providers": provider_list
