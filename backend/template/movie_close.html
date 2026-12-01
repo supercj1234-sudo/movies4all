@@ -34,7 +34,11 @@
 
     {% for movie in movies %}
 
-    <div class="card">
+    <div class="movie-grid">
+
+    {% for movie in movies %}
+
+    <div class="movie-card">
 
         {% if movie.poster_path %}
 
@@ -50,11 +54,7 @@
         </h2>
 
         <p>
-
-            <strong>Release Date:</strong>
-
             {{ movie.release_date }}
-
         </p>
 
         <a
@@ -66,6 +66,8 @@
     </div>
 
     {% endfor %}
+
+    </div>
 
 </body>
 
