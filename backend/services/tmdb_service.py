@@ -14,6 +14,17 @@ def search_movie(title):
         f"&query={title}"
     )
 
-    response = requests.get(url)
+    try:
+        response = requests.get(
+            url,
+            timeout=10
+        )
 
-    return response.json()
+        response.raise_for_status()
+
+        return response.json()
+
+    except requests.exceptions.RequestException:
+        return {
+            "results": []
+        }

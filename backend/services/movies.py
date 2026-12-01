@@ -11,7 +11,23 @@ def save_movie(
 ):
 
     with engine.connect() as connection:
+        
+        check_query = text("""
+            SELECT tmdb_id
+            FROM movie
+            WHERE tmdb_id = :tmdb_id
+        """)
 
+        existing = connection.execute(
+            check_query,
+            {
+                "tmdb_id": tmdb_id
+            }
+        ).fetchone()
+
+        if existing:
+            return
+        
         query = text("""
             INSERT INTO movie
             (
