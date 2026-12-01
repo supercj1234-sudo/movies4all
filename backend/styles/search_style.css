@@ -209,17 +209,17 @@ a:hover {
 /* Grid Layout */
 
 .movie-grid {
+
     display: grid;
-    grid-template-columns: repeat(
-        2,
-        1fr
-    );
+
+    grid-template-columns:
+       1fr 1fr;
 
     gap: 20px;
-
+    
     max-width: 1200px;
 
-    margin: auto;
+    margin: 0 auto;
 }
 
 /* Movie Cards */
@@ -250,19 +250,11 @@ a:hover {
 
 /* Mobile */
 
-@media (
-    max-width: 768px
-) {
+@media (max-width: 768px) {
 
-    .movie-grid {
+   .movie-grid {
 
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-
-        max-width: 1200px;
-        margin: 0 auto;
-
-        border: 5px solid red;
+        grid-template-columns:
+            1fr;
     }
 }
