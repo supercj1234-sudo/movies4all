@@ -3,6 +3,8 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import re
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from services.tmdb_service import search_movie
 from services.search_history import save_search, get_recent_searches
 from services.movies import save_movie
@@ -46,7 +48,11 @@ def theater_search(request: Request):
 
     return template.TemplateResponse(
         request=request,
-        name="theater_search.html"
+        name="theater_search.html",
+        context={
+            "error":
+            "Please enter a valid ZIP code."
+        }
     )
 
 @app.get("/movie-search-page", response_class=HTMLResponse)
@@ -65,7 +71,7 @@ def movie_search_page(request: Request, title: str):
             }
         )
 
-    movie = data["results"][0]
+    movie = data["results"][:5]
     providers = get_watch_providers(movie["id"])
 
     provider_list = []
@@ -148,7 +154,8 @@ def theater_results(
         request=request,
         name="theater_results.html",
         context={
-            "theaters": theaters
+            "theaters": theaters,
+            "zipcode": zipcode
         }
     )
 
@@ -165,6 +172,21 @@ def showtimes(
     showtimes = results["data"]
 
     for showtime in showtimes:
+        
+        utc_time = datetime.fromisoformat(
+            showtime["startsAt"].replace(
+                "Z",
+                "+00:00"
+            )
+        )
+
+        local_time = utc_time.astimezone(
+            ZoneInfo("America/New_York")
+        )
+
+        showtime["local_time"] = local_time.strftime(
+            "%I:%M %p"
+        )
 
         save_showtime(
             showtime["movie"]["title"],

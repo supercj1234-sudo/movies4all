@@ -24,6 +24,12 @@
 
         <h1>Theater Search</h1>
 
+        {% if error %}
+            <p class="error">
+                {{ error }}
+            </p>
+        {% endif %}
+
         <form
             action="/theater-results"
             method="get"
