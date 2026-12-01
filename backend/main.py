@@ -154,6 +154,17 @@ def theater_results(
 
     theaters = results["data"]
 
+    if len(theaters) == 0:
+
+        return template.TemplateResponse(
+            request=request,
+            name="theater_search.html",
+            context={
+                "error":
+                "Please enter a valid ZIP code."
+            }
+        )
+
     for theater in theaters:
 
         save_theater(
