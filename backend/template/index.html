@@ -47,21 +47,77 @@
 
     <div class="card">
 
-        <h2>Recent Searches</h2>
+        <h2>
+            Recent Searches
+        </h2>
 
-        <ul>
-
-            {% for search in searches %}
-
-                <li>
-                    {{ search.search_value }}
-                </li>
-
-            {% endfor %}
+        <ul id="recent-searches">
 
         </ul>
 
     </div>
+
+    <script>
+
+    const searchForm =
+        document.querySelector("form")
+
+    searchForm.addEventListener(
+        "submit",
+        function () {
+
+            const movieTitle =
+                document.querySelector(
+                    'input[name="title"]'
+                ).value
+
+            let searches = JSON.parse(
+                localStorage.getItem(
+                    "recentSearches"
+                )
+            ) || []
+
+            searches.unshift(movieTitle)
+
+            searches = [...new Set(searches)]
+
+            searches = searches.slice(0, 5)
+
+            localStorage.setItem(
+                "recentSearches",
+                JSON.stringify(searches)
+            )
+        }
+    )
+
+
+    const searchList =
+        document.getElementById(
+            "recent-searches"
+        )
+
+const savedSearches =
+    JSON.parse(
+        localStorage.getItem(
+            "recentSearches"
+        )
+    ) || []
+
+savedSearches.forEach(
+    function(search) {
+
+        const li =
+            document.createElement("li")
+
+        li.textContent = search
+
+        searchList.appendChild(li)
+
+    }
+)
+
+</script>
+
 
 </body>
 

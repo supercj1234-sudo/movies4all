@@ -6,7 +6,7 @@ import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from services.tmdb_service import search_movie, get_movie_details
-from services.search_history import save_search, get_recent_searches
+#from services.search_history import save_search, get_recent_searches
 from services.movies import save_movie
 from services.providers import get_watch_providers
 from services.cinema_service import get_cinemas
@@ -29,14 +29,9 @@ template = Jinja2Templates(directory="template")
 @app.get("/", response_class=HTMLResponse)
 def home(request: Request):
 
-    searches = get_recent_searches()
-
     return template.TemplateResponse(
         request=request,
-        name="index.html",
-        context={
-            "searches": searches
-        }
+        name="index.html"
     )
 
 @app.get("/providers")
@@ -115,11 +110,6 @@ def movie_search_page(request: Request, title: str):
                 "providers" : []
             }
         )
-
-    save_search(
-        "movie",
-        title
-    )
 
     return template.TemplateResponse(
         request=request,
