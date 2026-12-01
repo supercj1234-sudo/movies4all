@@ -260,3 +260,21 @@ a:hover {
             1fr;
     }
 }
+
+#recent-searches a {
+
+    display: block;
+
+    padding: 10px;
+
+    color: #2d6a4f;
+
+    font-weight: bold;
+}
+
+#recent-searches a:hover {
+
+    background: #d8f3dc;
+
+    border-radius: 10px;
+}

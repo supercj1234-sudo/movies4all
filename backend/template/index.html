@@ -109,7 +109,17 @@ savedSearches.forEach(
         const li =
             document.createElement("li")
 
-        li.textContent = search
+        const link =
+            document.createElement("a")
+
+        link.href =
+            "/movie-search-page?title="
+            + encodeURIComponent(search)
+
+        link.textContent =
+            search
+
+        li.appendChild(link)
 
         searchList.appendChild(li)
 
