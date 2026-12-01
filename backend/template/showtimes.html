@@ -34,14 +34,18 @@
 
     <div class="showtime-card">
 
+        {% if showtime.poster_path %}
+
+    <img
+        src="https://image.tmdb.org/t/p/w500{{ showtime.poster_path }}"
+        alt="{{ showtime.movie_title }}"
+    >
+
+    {% endif %}
+
         <h2>
             {{ showtime.movie_title }}
         </h2>
-
-        <p>
-            <strong>Theater:</strong>
-            {{ showtime.theater_name }}
-        </p>
 
         <p>
             <strong>Showtimes:</strong>
@@ -49,7 +53,7 @@
 
         <ul>
 
-            {% for time in showtime.times %}
+            {% for time in showtime.showtimes %}
 
             <li>
                 {{ time }}

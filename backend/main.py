@@ -203,11 +203,23 @@ def showtimes(
             grouped[square] = {
                 "movie_title": showtime["movie"]["title"],
                 "theater_name": showtime["cinema"]["name"],
+                "poster_path": poster_path,
                 "showtimes": []
             }
         grouped[square]["showtimes"].append(
             showtime["local_time"]
         )
+
+        movie_search = search_movie(
+            showtime["movie"]["title"]
+        )
+
+        poster_path = None
+
+        if movie_search["results"]:
+            poster_path = movie_search["results"][0][
+                "poster_path"
+            ]
 
     return template.TemplateResponse(
         request=request,
