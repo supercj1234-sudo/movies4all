@@ -30,9 +30,11 @@
 
     </div>
 
+    <div class="movie-grid">
+
     {% for showtime in showtimes %}
 
-    <div class="showtime-card">
+    <div class="movie-card">
 
         {% if showtime.poster_path %}
 
@@ -72,6 +74,7 @@
 
     {% endfor %}
 
+    </div>
 </body>
 
 </html>
