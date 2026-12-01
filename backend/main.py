@@ -50,10 +50,7 @@ def theater_search(request: Request):
     return template.TemplateResponse(
         request=request,
         name="theater_search.html",
-        context={
-            "error":
-            "Please enter a valid ZIP code."
-        }
+        context={}
     )
 
 @app.get("/movie-details")
@@ -143,10 +140,15 @@ def theater_results(
         zipcode
     ):
 
-        return {
-            "message":
-            "Please enter a valid ZIP code."
-        }
+        return template.TemplateResponse(
+            request=request,
+            name="theater_search.html",
+            context={
+                "error":
+                "Please enter a valid ZIP code."
+            }
+        )
+        
 
     results = get_cinemas(zipcode)
 
