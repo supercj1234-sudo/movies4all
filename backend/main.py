@@ -103,59 +103,23 @@ def movie_search_page(request: Request, title: str):
 
         return template.TemplateResponse(
             request=request,
-            name="movie_results.html",
+            name="search_result.html",
             context={
-            "movies": data["results"][:6]
-        }
-    )
-
-    movie = data["results"][0]
-    providers = get_watch_providers(movie["id"])
-
-    provider_list = []
-
-    try:
-
-        us_providers = providers["results"]["US"]["flatrate"]
-
-        for provider in us_providers:
-
-            provider_list.append(
-                provider["provider_name"]
-            )
-
-    except KeyError:
-
-        provider_list.append(
-            "No streaming providers found"
+                "movie" : None,
+                "providers" : []
+            }
         )
 
     save_search(
-    "movie",
-    title
-    )
-
-    if len(data["results"]) == 0:
-
-        return {
-            "message": "No movie found"
-        }
-
-
-    save_movie(
-        movie["id"],
-        movie["title"],
-        movie["release_date"],
-        movie["vote_average"],
-        movie["overview"]
+        "movie",
+        title
     )
 
     return template.TemplateResponse(
         request=request,
-        name="search_result.html",
+        name="movie_results.html",
         context={
-            "movie": movie,
-            "providers": provider_list,
+            "movies": data["results"][:6]
         }
     )
 
