@@ -34,27 +34,30 @@
 
     <div class="showtime-card">
 
-        <h3>
-
-            {{ showtime.movie.title }}
-
-        </h3>
+        <h2>
+            {{ showtime.movie_title }}
+        </h2>
 
         <p>
-
             <strong>Theater:</strong>
-
-            {{ showtime.cinema.name }}
-
+            {{ showtime.theater_name }}
         </p>
 
         <p>
-
-            <strong>Time:</strong>
-
-            {{ showtime.local_time }}
-
+            <strong>Showtimes:</strong>
         </p>
+
+        <ul>
+
+            {% for time in showtime.times %}
+
+            <li>
+                {{ time }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
 
     </div>
 

@@ -168,10 +168,15 @@ def showtimes(
     results = get_showtimes(zipcode)
 
     print(results)
-
+    grouped = {}
     showtimes = results["data"]
 
     for showtime in showtimes:
+
+        square = (
+            showtime["movie"]["title"],
+            showtime["cinema"]["name"]
+        )
         
         utc_time = datetime.fromisoformat(
             showtime["startsAt"].replace(
@@ -194,10 +199,21 @@ def showtimes(
             showtime["startsAt"]
         )
 
+        if square not in grouped:
+            grouped[square] = {
+                "movie_title": showtime["movie"]["title"],
+                "theater_name": showtime["cinema"]["name"],
+                "showtimes": []
+            }
+        grouped[square]["showtimes"].append(
+            showtime["local_time"]
+        )
+
     return template.TemplateResponse(
         request=request,
         name="showtimes.html",
         context={
-            "showtimes": showtimes
+            "showtimes": 
+            grouped.values()
         }
     )
