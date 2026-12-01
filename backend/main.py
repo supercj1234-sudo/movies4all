@@ -199,6 +199,17 @@ def showtimes(
             showtime["startsAt"]
         )
 
+        movie_search = search_movie(
+            showtime["movie"]["title"]
+        )
+        
+        poster_path = None
+        
+        if movie_search["results"]:
+            poster_path = movie_search["results"][0][
+                "poster_path"
+           ]
+
         if square not in grouped:
             grouped[square] = {
                 "movie_title": showtime["movie"]["title"],
@@ -210,16 +221,6 @@ def showtimes(
             showtime["local_time"]
         )
 
-        movie_search = search_movie(
-            showtime["movie"]["title"]
-        )
-
-        poster_path = None
-
-        if movie_search["results"]:
-            poster_path = movie_search["results"][0][
-                "poster_path"
-            ]
 
     return template.TemplateResponse(
         request=request,
