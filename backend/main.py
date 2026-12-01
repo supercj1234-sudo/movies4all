@@ -117,7 +117,7 @@ def movie_search_page(request: Request, title: str):
 
     return template.TemplateResponse(
         request=request,
-        name="movie_results.html",
+        name="movie_close.html",
         context={
             "movies": data["results"][:6]
         }
