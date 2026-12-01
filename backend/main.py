@@ -64,12 +64,18 @@ def movie_details(
     movie = get_movie_details(id)
 
     providers = get_watch_providers(id)
-    
+
     print(providers)
+
+    provider_link = []
 
     provider_list = []
 
     try:
+
+        provider_link = (
+            providers["results"]["US"]["link"]
+        )
 
         us_providers = (
             providers["results"]["US"]["flatrate"]
@@ -92,7 +98,8 @@ def movie_details(
         name="search_result.html",
         context={
             "movie": movie,
-            "providers": provider_list
+            "providers": provider_list,
+            "provider_link": provider_link
         }
     )
 

@@ -72,7 +72,13 @@
             {% for provider in providers %}
 
                 <li>
-                    {{ provider }}
+                    <a
+                        href="{{ provider_link }}"
+                        target="_blank"
+                    >
+
+                        {{ provider }}
+                    </a>
                 </li>
 
             {% endfor %}
