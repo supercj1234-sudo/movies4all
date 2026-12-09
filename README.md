@@ -11,7 +11,7 @@ A web application for searching movies and viewing movie information.
 ## Technologies Used
 - HTML
 - CSS
-- JavaScript
+- Python
 
 ## Installation
 1. Clone the repository
